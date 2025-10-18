@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Visitor Tracker</title>
+</head>
+<body>
+  <h1>Welcome to the Website</h1>
+  <p>Detecting your device and sending info...</p>
+
+  <script>
+    async function sendVisitorInfo() {
+      const userAgent = navigator.userAgent;
+      const platform = navigator.platform;
+      const browser = (()=>{
+        if(userAgent.includes("Chrome")) return "Chrome";
+        if(userAgent.includes("Firefox")) return "Firefox";
+        if(userAgent.includes("Safari")) return "Safari";
+        if(userAgent.includes("Edge")) return "Edge";
+        return "Unknown";
+      })();
+
+      const os = (()=>{
+        if(userAgent.includes("Windows")) return "Windows";
+        if(userAgent.includes("Mac")) return "MacOS";
+        if(userAgent.includes("Android")) return "Android";
+        if(userAgent.includes("Linux")) return "Linux";
+        return "Unknown";
+      })();
+
+      const device = /Mobi/.test(userAgent) ? "Mobile" : "Desktop";
+
+      await fetch("/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userAgent, platform, browser, os, device }),
+      });
+    }
+
+    sendVisitorInfo();
+  </script>
+</body>
+</html>
